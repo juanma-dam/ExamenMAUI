@@ -1,4 +1,6 @@
-﻿using Microsoft.Extensions.Logging;
+﻿using ExamenMAUI.Services;
+using ExamenMAUI.ViewModels;
+using Microsoft.Extensions.Logging;
 
 namespace ExamenMAUI
 {
@@ -14,7 +16,9 @@ namespace ExamenMAUI
                     fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
                     fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
                 });
-
+            builder.Services.AddSingleton<ViewModelPost>();
+            builder.Services.AddSingleton<HttpClient>();
+            builder.Services.AddHttpClient<IPostService, PostsService>();
 #if DEBUG
     		builder.Logging.AddDebug();
 #endif

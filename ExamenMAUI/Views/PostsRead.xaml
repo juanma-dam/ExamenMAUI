@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ExamenMAUI.Views.PostsRead"
+             Title="PostsRead">
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Eliminar Post" Command="{Binding EliminarPost}"/>
+    </ContentPage.ToolbarItems>
+    <ScrollView>
+        <VerticalStackLayout>
+            <CollectionView ItemsSource="{Binding Posts}" 
+                     SelectedItem="{Binding PostSeleccionado}"
+                     SelectionMode="Single"
+                     Margin="5">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border StrokeShape="RoundRectangle 10" Stroke="#CBD5E1" StrokeThickness="1" BackgroundColor="#FFFFFF" Padding="14">
+                            <VerticalStackLayout VerticalOptions="Center" Spacing="5">
+                                <HorizontalStackLayout Spacing="10">
+                                    <Border BackgroundColor="#EEF2FF" StrokeShape="RoundRectangle 6" StrokeThickness="0">
+                                        <HorizontalStackLayout>
+                                            <Label Text="Post" FontSize="11" TextColor="#64748B" FontAttributes="Bold"/>
+                                            <Label Text="{Binding Id}" FontSize="11" TextColor="#64748B" FontAttributes="Bold"/>
+                                        </HorizontalStackLayout>
+                                    </Border>
+                                    <HorizontalStackLayout>
+                                        <Label Text="Usuario" FontSize="11" TextColor="#64748B"  />
+                                        <Label Text="{Binding UserId}" FontSize="11" TextColor="#64748B"/>
+                                    </HorizontalStackLayout>
+                                </HorizontalStackLayout>
+                                <Label Text="{Binding Title}" FontAttributes="Bold" FontSize="15" MaxLines="2" LineBreakMode="TailTruncation" TextColor="#0F172A"/>
+                                <Label Text="{Binding Body}" FontSize="12"  MaxLines="3" LineBreakMode="TailTruncation" TextColor="#475569"/>
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+                <CollectionView.EmptyView>
+                    <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Padding="30">
+                        <Label Text="No hay posts registrados" FontSize="16" TextColor="Gray" />
+                    </VerticalStackLayout>
+                </CollectionView.EmptyView>
+            </CollectionView>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
